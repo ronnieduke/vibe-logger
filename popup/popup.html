@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Vibe Logger</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Vibe Logger</h1>
+      <div class="status-pulse" id="statusPulse" style="display: none;"></div>
+    </div>
+
+    <!-- Session Controls -->
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">Start Session</button>
+      <button id="stopBtn" class="btn btn-secondary" disabled>Stop Session</button>
+      <button id="clearBtn" class="btn btn-danger">Clear Session</button>
+    </div>
+
+    <!-- Tab Restriction Option -->
+    <div class="tab-option">
+      <label class="checkbox-label">
+        <input type="checkbox" id="trackCurrentTabOnly" checked>
+        <span>Current Tab Only</span>
+      </label>
+    </div>
+
+    <!-- Session Status -->
+    <div class="status" id="status">
+      <div class="status-item">
+        <span class="label">Session:</span>
+        <span id="sessionStatus" class="value">Inactive</span>
+      </div>
+      <div class="status-item">
+        <span class="label">Duration:</span>
+        <span id="sessionDuration" class="value">-</span>
+      </div>
+      <div class="status-item" id="trackingTabInfo" style="display: none;">
+        <span class="label"><i class="fa-solid fa-crosshairs"></i> Tracking:</span>
+        <span id="trackingTabUrl" class="value tracking-url">-</span>
+      </div>
+    </div>
+
+    <!-- Counters -->
+    <div class="counters">
+      <div class="counter counter-actions">
+        <i class="counter-icon fa-solid fa-arrow-pointer"></i>
+        <div class="counter-value" id="actionCount">0</div>
+        <div class="counter-label">Actions</div>
+      </div>
+      <div class="counter counter-console">
+        <i class="counter-icon fa-solid fa-code"></i>
+        <div class="counter-value" id="consoleErrorCount">0</div>
+        <div class="counter-label">Console</div>
+      </div>
+      <div class="counter counter-network">
+        <i class="counter-icon fa-solid fa-globe"></i>
+        <div class="counter-value" id="networkErrorCount">0</div>
+        <div class="counter-label">Network</div>
+      </div>
+    </div>
+
+    <!-- Screenshot Capture -->
+    <div class="screenshot-section">
+      <button id="captureScreenshotBtn" class="btn btn-screenshot">
+        <i class="fa-solid fa-camera"></i> Capture Screenshot
+      </button>
+      <div class="screenshot-gallery" id="screenshotGallery" style="display: none;">
+        <!-- Thumbnails will be dynamically added here -->
+      </div>
+    </div>
+
+    <!-- Report Controls -->
+    <div class="report-controls">
+      <h2>Report</h2>
+
+      <div class="filter-group">
+        <label for="filterSelect">Filter:</label>
+        <select id="filterSelect" class="filter-select">
+          <option value="all">All Events</option>
+          <option value="errors">Errors Only</option>
+          <option value="actions">Actions Only</option>
+        </select>
+      </div>
+
+      <div class="report-buttons">
+        <button id="copyAIReportBtn" class="btn btn-primary">
+          <i class="fa-solid fa-robot"></i> Copy for AI
+        </button>
+        <button id="copyReportBtn" class="btn btn-secondary">Copy Report</button>
+        <button id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+      </div>
+    </div>
+
+    <!-- Status Message -->
+    <div id="message" class="message"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
