@@ -11,7 +11,7 @@ A Chrome extension that captures console and network errors during testing sessi
 - **User Action Recording**: Tracks page loads, clicks, inputs, form submissions, and DOM changes
 - **Screenshot Capture**: Manual screenshot capture with thumbnail gallery and clipboard copy
 - **DOM Snapshots**: Automatic DOM state capture on errors with computed styles and element info
-- **AI-Optimized Reports**: Markdown-formatted reports perfect for pasting into Claude Code
+- **AI-Optimized Reports**: Markdown-formatted reports perfect for pasting into AI coding tools
 - **Report Generation**: Creates chronological, formatted reports with filtering options
 - **Export Options**: Copy as formatted text, AI report, or export as JSON
 - **Real-time Counters**: Live updates of actions and errors during the session
@@ -59,18 +59,27 @@ Or you can remove the icon references from `manifest.json` to use Chrome's defau
 ### Starting a Session
 
 1. Click the extension icon in your Chrome toolbar
-2. Click the **"Start Session"** button
-3. The session status will show "Active" in green
-4. Navigate to the website or application you want to test
+2. **Optional**: Check "Current Tab Only" to restrict tracking to just the active tab
+3. Click the **"Start Session"** button
+4. The session status will show "Active" in green with a pulsing indicator
+5. Navigate to the website or application you want to test
 
 ### During the Session
 
 - All user actions (clicks, inputs, navigation) are automatically tracked
-- Console errors and network errors are captured in real-time
+- Console errors, warnings, and logs are captured in real-time
+- Network errors are captured with full request/response data
 - Counters update live in the popup:
   - **Actions**: Total user actions recorded
-  - **Console Errors**: JavaScript errors captured
-  - **Network Errors**: Failed HTTP requests
+  - **Console**: JavaScript errors captured
+  - **Network**: Failed HTTP requests
+
+### Capturing Screenshots
+
+- Click the **"Capture Screenshot"** button to save the current page state
+- Screenshots appear as thumbnails in the gallery
+- Click any thumbnail to copy the full-resolution image to clipboard
+- Paste the image into your AI coding tool for visual context
 
 ### Ending and Reviewing
 
@@ -85,57 +94,84 @@ Or you can remove the icon references from `manifest.json` to use Chrome's defau
    - **Actions Only**: Shows only user actions
 
 2. **Export Options**:
-   - **Copy Report (Text)**: Copies formatted text report to clipboard
+   - **Copy for AI**: Copies AI-optimized markdown report (best for pasting into AI tools)
+   - **Copy Report**: Copies standard formatted text report to clipboard
    - **Export JSON**: Downloads a JSON file with all event data
 
-### Example Report Output
+### Example AI-Optimized Report Output
 
+```markdown
+# Debug Session Report
+
+**Session:** 21:15:30 • 3 minutes 45 seconds • http://localhost:3000/
+
+**Captured:** 8 actions, 2 errors, 1 network errors, 2 screenshots
+
+---
+
+## Timeline
+
+**[21:15:30] PAGE LOAD**
+→ Page: http://localhost:3000/
+
+**[21:15:33] 📸 SCREENSHOT CAPTURED**
+→ Click thumbnail in extension to copy image to clipboard
+
+**[21:15:35] CLICKED BUTTON**
+→ "Login"
+→ Page: http://localhost:3000/
+
+**[21:15:40] PAGE NAVIGATION**
+→ From: http://localhost:3000/
+→ To: http://localhost:3000/dashboard
+
+**[21:15:42] 🌐 NETWORK ERROR**
+→ GET http://localhost:3000/api/user
+→ Status: 404 - Not Found
+→ Duration: 125ms
+
+**Request:**
+```json
+{
+  "headers": {
+    "Content-Type": "application/json"
+  }
+}
 ```
-=== SESSION REPORT FOR DEBUGGING ===
 
-Session Start: 2025-10-24T21:15:30Z
-Session Duration: 3 minutes 45 seconds
-Actions Recorded: 8
-Console Errors: 2
-Network Errors: 1
+**Response:**
+```json
+{
+  "error": "User not found"
+}
+```
 
-## STEP-BY-STEP REPRODUCTION:
+**[21:15:50] ⚠️ CONSOLE ERROR**
+→ Uncaught TypeError: Cannot read property 'map' of undefined
+→ Source: profile.js:142
 
-1. [21:15:30] PAGE LOAD
-   Page: http://localhost:3000/
+<details>
+<summary>DOM Snapshot</summary>
 
-2. [21:15:35] CLICKED BUTTON
-   Element: "Login"
-   Page: http://localhost:3000/
+```html
+<div class="user-profile">
+  <div class="profile-header">...</div>
+</div>
+```
 
-3. [21:15:40] PAGE NAVIGATION
-   From: http://localhost:3000/
-   To: http://localhost:3000/dashboard
+**Computed Styles:**
+```json
+{
+  "display": "block",
+  "visibility": "visible",
+  "opacity": "1"
+}
+```
+</details>
 
-4. [21:15:42] NETWORK ERROR ⚠️
-   URL: http://localhost:3000/api/user
-   Method: GET
-   Status: 404 - Not Found
+---
 
-5. [21:15:50] CONSOLE ERROR ⚠️
-   Message: Uncaught TypeError: Cannot read property 'map' of undefined
-   Source: profile.js:142
-   Page: http://localhost:3000/profile
-
-## ERROR SUMMARY:
-
-CONSOLE ERRORS (1):
-1. Uncaught TypeError: Cannot read property 'map' of undefined
-   - Source: profile.js:142
-   - Page: http://localhost:3000/profile
-   - Time: 21:16:06
-
-NETWORK ERRORS (1):
-1. GET http://localhost:3000/api/user
-   - Status: 404 - Not Found
-   - Time: 21:15:42
-
-=== END REPORT ===
+*Generated by Vibe Logger*
 ```
 
 ## How It Works
@@ -204,11 +240,12 @@ NETWORK ERRORS (1):
 
 ## Use Cases
 
-1. **Bug Reproduction**: Capture exact steps that led to an error
-2. **QA Testing**: Document test scenarios with automatic action logging
-3. **Developer Debugging**: See the sequence of events before a crash
-4. **Client Communication**: Share clear reproduction steps with developers
-5. **Training**: Create step-by-step guides from real user sessions
+1. **AI-Assisted Debugging**: Capture complete context (actions, errors, screenshots, DOM state) and paste into AI coding tools for faster debugging
+2. **Bug Reproduction**: Capture exact steps that led to an error with full network/console data
+3. **QA Testing**: Document test scenarios with automatic action logging and visual proof
+4. **Developer Debugging**: See the sequence of events before a crash with DOM snapshots
+5. **Client Communication**: Share clear reproduction steps with developers including screenshots
+6. **Training**: Create step-by-step guides from real user sessions
 
 ## Limitations
 
